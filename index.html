@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bebby - Portfolio & Shop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f7f3eb; /* ครีมอ่อนๆ */
+            --glass-bg: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --text-main: #5c4d42; /* น้ำตาลอ่อน/เทาเข้ม */
+            --text-light: #8c7b70;
+            --accent-color: #d8a096; /* ชมพูพีช/พาสเทล */
+            --red-strike: #ff6b6b;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --shadow: 0 8px 32px 0 rgba(133, 114, 102, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at 15% 50%, rgba(216, 160, 150, 0.1), transparent 25%),
+                              radial-gradient(circle at 85% 30%, rgba(180, 190, 200, 0.1), transparent 25%);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            padding: 40px 15px;
+            min-height: 100vh;
+        }
+
+        /* MacBook Window Container */
+        .macbook-container {
+            width: 100%;
+            max-width: 600px; /* ขนาดพอดีสำหรับ Portfolio มือถือ/แท็บเล็ต */
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Mac Header Dots */
+        .mac-header {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 12px 20px;
+            display: flex;
+            gap: 8px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .dot.red { background-color: #ff5f56; }
+        .dot.yellow { background-color: #ffbd2e; }
+        .dot.green { background-color: #27c93f; }
+
+        /* Profile Section */
+        .profile-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: -30px; /* ดึงรูปขึ้นไปทับขอบนิดๆ */
+            padding-bottom: 15px;
+            z-index: 10;
+        }
+        .profile-img-box {
+            width: 100px;
+            height: 100px;
+            background: #fff;
+            border-radius: 50%;
+            padding: 4px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+            position: relative;
+        }
+        .profile-img-box img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: var(--accent-color); /* สีพื้นเผื่อรูปไม่โหลด */
+        }
+        .profile-name {
+            font-weight: 600;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        /* Navigation Tabs */
+        .tabs {
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 20px;
+            border-bottom: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.3);
+        }
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            padding: 10px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .tab-btn.active {
+            color: var(--accent-color);
+            background: #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        
+        /* SVG Icons & Animations */
+        .tab-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* Home Animation */
+        .tab-btn:hover .icon-home .door {
+            transform-origin: left;
+            animation: doorOpen 1s infinite alternate;
+        }
+        @keyframes doorOpen {
+            0% { transform: scaleX(1); }
+            100% { transform: scaleX(0.2) skewY(-10deg); }
+        }
+
+        /* Bear Animation */
+        .tab-btn:hover .icon-bear .eye {
+            animation: blink 1.5s infinite;
+        }
+        .tab-btn:hover .icon-bear {
+            animation: wiggle 1s infinite;
+        }
+        @keyframes blink {
+            0%, 90%, 100% { transform: scaleY(1); }
+            95% { transform: scaleY(0.1); }
+        }
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-8deg); }
+            75% { transform: rotate(8deg); }
+        }
+
+        /* Message Animation */
+        .tab-btn:hover .icon-mail .flap {
+            transform-origin: top;
+            animation: flapOpen 1s infinite alternate;
+        }
+        .tab-btn:hover .icon-mail {
+            animation: bounce 1s infinite;
+        }
+        @keyframes flapOpen {
+            0% { transform: rotateX(0deg); }
+            100% { transform: rotateX(180deg); }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        /* Tab Content Area */
+        .tab-content {
+            display: none;
+            padding: 25px;
+            animation: fadeIn 0.4s ease-out;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Content Styling */
+        .welcome-box {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        .welcome-box h2 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--accent-color);
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 20px 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section-title::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: var(--accent-color);
+            border-radius: 50%;
+        }
+
+        /* Price Cards */
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 12px;
+        }
+        .price-card {
+            background: #fff;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(0,0,0,0.03);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.2s;
+        }
+        .price-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .item-name {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .item-price {
+            text-align: right;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+        
+        /* Discount Price Style */
+        .discount-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+        .strike-price {
+            text-decoration: line-through;
+            color: var(--red-strike);
+            font-size: 0.75rem;
+            font-weight: 400;
+        }
+
+        /* Step by step (Message Tab) */
+        .step-box {
+            background: #fff;
+            padding: 15px 15px 15px 45px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            position: relative;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        .step-number {
+            position: absolute;
+            left: 12px;
+            top: 15px;
+            width: 24px;
+            height: 24px;
+            background: var(--accent-color);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        .warning-box {
+            background: rgba(255, 107, 107, 0.1);
+            border-left: 4px solid var(--red-strike);
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin-top: 20px;
+        }
+
+        /* Bear Tab Content */
+        .bear-content {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .bear-graphic {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.1); border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="macbook-container">
+    <div class="mac-header">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+    </div>
+
+    <div class="profile-section">
+        <div class="profile-img-box">
+            <img src="https://via.placeholder.com/100/d8a096/ffffff?text=bebby" alt="Bebby Profile">
+        </div>
+        <div class="profile-name">bebby.store</div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('home')">
+            <div class="tab-icon icon-home">
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <rect class="door" x="9" y="12" width="6" height="10"></rect>
+                </svg>
+            </div>
+            Home
+        </button>
+        <button class="tab-btn" onclick="switchTab('bear')">
+            <div class="tab-icon icon-bear">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="8"></circle>
+                    <circle cx="7" cy="7" r="3"></circle>
+                    <circle cx="17" cy="7" r="3"></circle>
+                    <circle class="eye" cx="9" cy="11" r="1"></circle>
+                    <circle class="eye" cx="15" cy="11" r="1"></circle>
+                    <ellipse cx="12" cy="14" rx="2" ry="1.5"></ellipse>
+                </svg>
+            </div>
+            Bear
+        </button>
+        <button class="tab-btn" onclick="switchTab('message')">
+            <div class="tab-icon icon-mail">
+                <svg viewBox="0 0 24 24">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <path class="flap" d="M22 6l-10 7L2 6"></path>
+                </svg>
+            </div>
+            Message
+        </button>
+    </div>
+
+    <div id="tab-home" class="tab-content active">
+        <div class="welcome-box">
+            <h2>welcome to bebby</h2>
+            <p>สั่งซื้อ / สอบถามทักไลน์ หรือ DM message<br>
+            𓈒 —🐈‍⬛ งานป้ายเริ่มต้น 49 - 599฿ มีราคาเหมา 3 ป้ายขึ้นไป ┊<br>
+            รองาน 1 - 14 วันตามคิว (สอบถามคิวงานก่อนได้ค่ะ)<br>
+            📓 คิดราคาตามรายละเอียดของงาน ปรึกษาได้น้า💡🧸<br>
+            📁 ส่งงานผ่าน Google Drive เท่านั้น<br>
+            ✅ บรีฟงานได้ทุกอย่าง ข้อมูลลูกค้าต้องเตรียมมาเอง</p>
+        </div>
+
+        <div class="section-title">ราคาโปรโมชั่น (แบบลดราคา)</div>
+        <div class="price-grid">
+            <div class="price-card">
+                <span class="item-name">ลายน้ำสีสัน (10 งาน)</span>
+                <div class="discount-wrap">
+                    <span class="strike-price">250฿</span>
+                    <span class="item-price">240฿</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-title">งานป้าย & กราฟิกทั่วไป</div>
+        <div class="price-grid">
+            <div class="price-card"><span class="item-name">บล็อก</span><span class="item-price">เริ่ม 99฿</span></div>
+            <div class="price-card"><span class="item-name">แนวสว่าง / แนวเรียบ</span><span class="item-price">เริ่ม 45฿</span></div>
+            <div class="price-card"><span class="item-name">แนวกึ่ง ads.</span><span class="item-price">เริ่ม 59฿</span></div>
+            <div class="price-card"><span class="item-name">งานป้าย</span><span class="item-price">เริ่ม 49฿</span></div>
+            <div class="price-card"><span class="item-name">Set ปกกลุ่ม + กรอบ</span><span class="item-price">เซ็ตเริ่ม 99฿</span></div>
+            <div class="price-card"><span class="item-name">ป้ายเรท</span><span class="item-price">เริ่ม 70฿</span></div>
+            <div class="price-card"><span class="item-name">ป้ายเบอร์เงิน/ทอง</span><span class="item-price">เริ่ม 65฿</span></div>
+            <div class="price-card"><span class="item-name">บัตรสะสมแต้ม</span><span class="item-price">เริ่ม 89฿</span></div>
+            <div class="price-card"><span class="item-name">ปกไลน์ official</span><span class="item-price">เริ่ม 80฿</span></div>
+            <div class="price-card"><span class="item-name">ริชเมนู เล็ก/ใหญ่</span><span class="item-price">69 - 120฿</span></div>
+        </div>
+
+        <div class="section-title">ลายน้ำแบบสีสัน</div>
+        <div class="price-grid">
+            <div class="price-card"><span class="item-name">1 งาน</span><span class="item-price">25฿</span></div>
+            <div class="price-card"><span class="item-name">5 งาน</span><span class="item-price">125฿</span></div>
+            <div class="price-card"><span class="item-name">10 งาน</span><span class="item-price">240฿</span></div>
+            <div class="price-card"><span class="item-name">20 งาน</span><span class="item-price">470฿</span></div>
+            <div class="price-card"><span class="item-name">30 งาน</span><span class="item-price">700฿</span></div>
+            <div class="price-card"><span class="item-name">40 งาน</span><span class="item-price">925฿</span></div>
+        </div>
+
+        <div class="section-title">เรทราคารับงาน & การบ้าน</div>
+        <div class="price-grid">
+            <div class="price-card"><span class="item-name">สไลด์นำเสนอ</span><span class="item-price">หน้าละ 20฿</span></div>
+            <div class="price-card"><span class="item-name">อินโฟกราฟิก</span><span class="item-price">เริ่ม 79฿</span></div>
+            <div class="price-card"><span class="item-name">มายแมพ (พิมพ์/เขียน)</span><span class="item-price">60 / 70฿</span></div>
+            <div class="price-card"><span class="item-name">งานลอกสมุด/ไอแพด</span><span class="item-price">หน้าละ 10฿</span></div>
+            <div class="price-card"><span class="item-name">คณิตศาสตร์</span><span class="item-price">ข้อละ 5-10฿</span></div>
+        </div>
+        
+        <div class="section-title">งานศิลปะ & ออกแบบ</div>
+        <div class="price-grid">
+            <div class="price-card"><span class="item-name">วาดภาพ</span><span class="item-price">เริ่ม 70฿</span></div>
+            <div class="price-card"><span class="item-name">โปสเตอร์ / แผ่นพับ</span><span class="item-price">เริ่ม 60-70฿</span></div>
+            <div class="price-card"><span class="item-name">เรซูเม่</span><span class="item-price">เริ่ม 60฿</span></div>
+        </div>
+    </div>
+
+    <div id="tab-bear" class="tab-content">
+        <div class="bear-content">
+            <div class="bear-graphic">🧸✨</div>
+            <h3 style="color: var(--accent-color); margin-bottom: 10px;">Hello from Bebby!</h3>
+            <p style="font-size: 0.95rem; color: var(--text-light); line-height: 1.6;">
+                ร้านของเราตั้งใจออกแบบทุกชิ้นงานด้วยความใส่ใจ<br>
+                สไตล์งานน่ารัก มินิมอล คลีนๆ หรืออยากได้แนวไหน<br>
+                กระซิบแวะมาบรีฟกันได้เลยนะคะ ยินดีให้บริการค่ะ 🤍
+            </p>
+            <div style="margin-top: 30px; font-size: 0.85rem; padding: 15px; background: #fff; border-radius: 12px; display: inline-block;">
+                📦 <strong>Note:</strong> ร้านมีบริการส่งงานเป็นพัสดุทั่วประเทศด้วยนะ!
+            </div>
+        </div>
+    </div>
+
+    <div id="tab-message" class="tab-content">
+        <h3 style="text-align: center; color: var(--text-main); margin-bottom: 20px;">โปรดอ่านทุกครั้งก่อนสั่งงาน 📌</h3>
+        
+        <div class="step-box">
+            <div class="step-number">1</div>
+            <strong>บรีฟรายละเอียดงาน</strong><br>
+            แจ้งรายละเอียดให้ครบถ้วนตั้งแต่ครั้งแรก เมื่อตกลงงานแล้วทางร้านจะมีตัวอย่างสรุปงาน หากมีเพิ่มเติมหลังงานเสร็จอาจมีบวกราคาเพิ่มค่ะ
+        </div>
+        <div class="step-box">
+            <div class="step-number">2</div>
+            <strong>กติกาการโอนเงิน (ล็อคคิว)</strong><br>
+            • <b>โอน 100%</b>: เต็มจำนวนตามที่ตกลง<br>
+            • <b>โอน 50%</b>: มัดจำครึ่งหนึ่ง (จะไม่มีการอัพเดทงานระหว่างทำ และต้องโอนส่วนที่เหลือก่อนรับมอบงาน)<br>
+            * โอน = จองคิว ไม่รับทำก่อนโอนทุกกรณี
+        </div>
+        <div class="step-box">
+            <div class="step-number">3</div>
+            <strong>การยกเลิกงาน</strong><br>
+            กรณีลูกค้าโอนมาแล้วต้องการยกเลิก ทางร้านขอสงวนสิทธิ์ <u>ไม่คืนเงินทุกกรณี</u>
+        </div>
+
+        <div class="section-title">🚀 เรทราคาเร่งงาน</div>
+        <div class="price-grid">
+            <div class="price-card"><span class="item-name">ได้ไม่เกิน 1-3 ชม.</span><span class="item-price">+50฿ <small>(คิวว่าง)</small></span></div>
+            <div class="price-card"><span class="item-name">ได้ไม่เกิน 5 ชม.</span><span class="item-price">+100฿ <small>(ติดคิว)</small></span></div>
+        </div>
+
+        <div class="warning-box">
+            <strong>⚠️ คำเตือน / ข้อห้าม:</strong>
+            <ul style="margin-top: 8px; margin-left: 20px; font-size: 0.8rem; line-height: 1.6;">
+                <li>ไม่รับทำงานตามร้านอื่นทุกกรณี</li>
+                <li>ห้ามนำงานที่สั่งไปขายต่อเด็ดขาด (ถ้าจะขายต้องแจ้งก่อน)</li>
+                <li>ห้ามหิ้วงานร้านไปให้ที่อื่นทำ</li>
+                <li>ห้ามแอบอ้างผลงานทุกกรณี</li>
+                <li>ทุกงานทำเป็นความลับ ระหว่างลูกค้ากับทีมงานค่ะ</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<script>
+    // สคริปต์สำหรับสลับ Tab และเพิ่ม Animation เล็กน้อย
+    function switchTab(tabId) {
+        // ลบคลาส active จากปุ่มและเนื้อหาทั้งหมด
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+        // ค้นหาปุ่มที่ถูกคลิก
+        const clickedBtn = event.currentTarget;
+        clickedBtn.classList.add('active');
+
+        // แสดงเนื้อหาของแท็บนั้นๆ
+        const targetContent = document.getElementById('tab-' + tabId);
+        targetContent.classList.add('active');
+        
+        // รีเซ็ตแอนิเมชั่น (เพื่อเวลากดเข้ามาใหม่ ให้เนื้อหาเด้งขึ้นมาใหม่)
+        targetContent.style.animation = 'none';
+        setTimeout(() => {
+            targetContent.style.animation = 'fadeIn 0.4s ease-out';
+        }, 10);
+    }
+</script>
+
+</body>
+</html>
